@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#e7effb">
+  <meta name="description" content="Orbit OS — a little space for everything. Your personal browser desktop, with files, notes, a calendar, and room to focus.">
+  <title>Orbit OS — Your personal space</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="wallpaper" aria-hidden="true"></div>
+  <header id="topbar">
+    <button class="brand" id="home-button" title="Show desktop"><span class="orbit-mark"></span>orbit<span class="os">OS</span></button>
+    <span class="top-divider"></span><button class="desktop-label" id="desktop-menu">Personal space</button>
+    <span id="top-date"></span>
+    <div class="status"><button id="help-button" class="icon-button" title="Keyboard shortcuts" aria-label="Keyboard shortcuts"></button><button id="system-button" class="system-button" aria-label="Quick settings"><span id="connection-icon"></span><span id="top-time"></span><span class="avatar">Y</span></button></div>
+  </header>
+  <main id="desktop" aria-label="Desktop">
+    <section class="welcome">
+      <div class="eyebrow"><span class="sun-small">✦</span> YOUR SPACE, AT YOUR PACE</div>
+      <h1 id="greeting">Hello, explorer.</h1>
+      <p>A little space for everything.</p>
+      <button class="desktop-search" id="desktop-search"><span id="search-icon"></span><span>Search apps, files, or the web</span><kbd>Ctrl K</kbd></button>
+      <div class="quick-actions"><button data-open="browser">Explore the web <span class="tiny-dot blue"></span></button><button data-open="notes">Make a note <span class="tiny-dot yellow"></span></button><button data-open="focus">Find your focus <span class="tiny-dot green"></span></button></div>
+    </section>
+    <div class="wall-art" aria-hidden="true"><div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div><div class="art-orbit orbit-three"></div><div class="art-sphere"></div><div class="art-satellite"></div></div>
+    <section class="desktop-widgets">
+      <article class="widget recent-widget"><div class="widget-heading"><h2>Right where you left off</h2><button data-open="files" title="Open Files">View files</button></div><div id="recent-files"></div></article>
+      <article class="widget day-widget"><div class="widget-heading"><h2>Your day</h2><button data-open="calendar" title="Open Calendar" id="today-short"></button></div><div id="day-content"></div></article>
+      <article class="widget jot-widget"><div class="widget-heading"><h2>A thought to keep</h2><span class="saved-label" id="jot-status">Autosaved</span></div><textarea id="quick-note" aria-label="Quick note" placeholder="Something on your mind? Start here…"></textarea><div class="jot-footer"><span>Little ideas become big things.</span><span class="jot-spark">✳</span></div></article>
+    </section>
+    <div class="desktop-footnote"><span class="small-orbit"></span> ROOM TO DO YOUR THING <span class="footnote-separator">·</span> <button id="about-button">Meet Orbit OS</button></div>
+  </main>
+  <div id="windows" aria-label="Open applications"></div>
+  <div id="launcher" class="launcher hidden" role="dialog" aria-label="Search and apps"><div class="launcher-search"><span id="launcher-search-icon"></span><input id="launcher-input" aria-label="Search apps, files, or the web" placeholder="Search your space…" autocomplete="off"><button id="launcher-close" class="icon-button" aria-label="Close search"></button></div><div id="launcher-content"></div><div class="launcher-bottom"><span>Everything, a little closer.</span><kbd>Esc to close</kbd></div></div>
+  <div id="quick-settings" class="quick-settings hidden" role="dialog" aria-label="Quick settings"></div>
+  <nav id="dock" aria-label="Application dock"></nav>
+  <div id="toasts" role="status" aria-live="polite"></div>
+  <div id="modal-root"></div>
+  <input id="file-import" type="file" multiple hidden>
+  <script src="app.js" defer></script>
+</body>
+</html>
